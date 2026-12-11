@@ -1,9 +1,11 @@
 import UIKit
 
 final class PlacesListCell: UICollectionViewCell {
+    private let iconContainer = UIView()
+    private let iconView = UIImageView()
     private let nameLabel = UILabel()
     private let coordinatesLabel = UILabel()
-    private lazy var stackView = UIStackView(arrangedSubviews: [nameLabel, coordinatesLabel])
+    private lazy var stackView = UIStackView(arrangedSubviews: [iconContainer, nameLabel, coordinatesLabel])
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -16,6 +18,11 @@ final class PlacesListCell: UICollectionViewCell {
     }
 
     func configure(with item: PlacesListItemViewData) {
+        let tintColor = item.continent.tintColor
+        iconView.image = item.continent.image
+        iconView.tintColor = tintColor
+        iconContainer.backgroundColor = tintColor.withAlphaComponent(DesignSystem.Opacity.iconBackground)
+
         nameLabel.text = item.name
         coordinatesLabel.text = item.coordinates
         accessibilityLabel = item.name
@@ -28,6 +35,7 @@ final class PlacesListCell: UICollectionViewCell {
         contentView.layer.cornerRadius = DesignSystem.CornerRadius.large
         contentView.layer.cornerCurve = .continuous
 
+        setUpIcon()
         configure(label: nameLabel,
                   font: DesignSystem.Fonts.headline,
                   color: DesignSystem.Colors.primaryText)
@@ -38,6 +46,8 @@ final class PlacesListCell: UICollectionViewCell {
         stackView.axis = .vertical
         stackView.alignment = .leading
         stackView.spacing = DesignSystem.Spacing.xSmall
+        stackView.setCustomSpacing(DesignSystem.Spacing.medium,
+                                   after: iconContainer)
         stackView.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(stackView)
 
@@ -54,6 +64,31 @@ final class PlacesListCell: UICollectionViewCell {
         ])
 
         isAccessibilityElement = true
+    }
+
+    private func setUpIcon() {
+        iconContainer.layer.cornerRadius = DesignSystem.CornerRadius.medium
+        iconContainer.layer.cornerCurve = .continuous
+        iconContainer.translatesAutoresizingMaskIntoConstraints = false
+
+        // The card's text already says everything VoiceOver needs; the icon is decoration.
+        iconView.isAccessibilityElement = false
+        iconView.contentMode = .scaleAspectFit
+        iconView.translatesAutoresizingMaskIntoConstraints = false
+        iconContainer.addSubview(iconView)
+
+        NSLayoutConstraint.activate([
+            iconContainer.widthAnchor.constraint(equalToConstant: DesignSystem.Size.iconContainer),
+            iconContainer.heightAnchor.constraint(equalToConstant: DesignSystem.Size.iconContainer),
+            iconView.topAnchor.constraint(equalTo: iconContainer.topAnchor,
+                                          constant: DesignSystem.Spacing.small),
+            iconView.leadingAnchor.constraint(equalTo: iconContainer.leadingAnchor,
+                                              constant: DesignSystem.Spacing.small),
+            iconView.trailingAnchor.constraint(equalTo: iconContainer.trailingAnchor,
+                                               constant: -DesignSystem.Spacing.small),
+            iconView.bottomAnchor.constraint(equalTo: iconContainer.bottomAnchor,
+                                             constant: -DesignSystem.Spacing.small)
+        ])
     }
 
     private func configure(label: UILabel,

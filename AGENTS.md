@@ -17,6 +17,7 @@ Places/
 │   ├── DesignSystem.swift
 │   └── UIContentUnavailableConfiguration+Message.swift
 ├── Resources/
+│   ├── Continents/
 │   └── Localizable.xcstrings
 └── Features/
     └── Places/
@@ -30,6 +31,7 @@ Places/
         ├── Screens/
         │   └── PlacesList/
         │       ├── Continent.swift
+        │       ├── Continent+Appearance.swift
         │       ├── PlacesListCell.swift
         │       ├── PlacesListItemViewData.swift
         │       ├── PlacesListViewController.swift
