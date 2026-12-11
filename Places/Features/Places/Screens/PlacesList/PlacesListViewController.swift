@@ -54,3 +54,21 @@ final class PlacesListViewController: UIViewController {
         }
     }
 }
+
+#if DEBUG
+#Preview("Loaded") {
+    PlacesPreviewData.makePlacesList(behavior: .success(PlacesPreviewData.locations))
+}
+
+#Preview("Loading") {
+    PlacesPreviewData.makePlacesList(behavior: .loading)
+}
+
+#Preview("Empty") {
+    PlacesPreviewData.makePlacesList(behavior: .success([]))
+}
+
+#Preview("Error") {
+    PlacesPreviewData.makePlacesList(behavior: .failure(.offline))
+}
+#endif
