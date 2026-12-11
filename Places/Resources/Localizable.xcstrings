@@ -49,6 +49,18 @@
         }
       }
     },
+    "places.list.item.accessibilityValue": {
+      "comment": "VoiceOver value for a place row. %@ is the formatted latitude and longitude.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coordinates %@"
+          }
+        }
+      }
+    },
     "places.list.item.unknownName": {
       "comment": "Name shown for a location that has no name in the feed.",
       "extractionState": "manual",

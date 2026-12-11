@@ -17,7 +17,7 @@ final class PlacesListViewModel {
 
     func handle(event: PlacesListViewEvent) async {
         switch event {
-        case .appeared, .retryTapped:
+        case .viewLoaded, .retryTapped:
             await loadPlaces()
         }
     }

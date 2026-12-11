@@ -22,7 +22,7 @@ struct PlacesListViewModelTests {
     }
 
     @Test
-    func appearedWithLocationsShowsMappedRows() async {
+    func loadWithLocationsShowsMappedRows() async {
         // Given
         let unnamedLocation = LocationDTO(name: nil,
                                           lat: 40.4380638,
@@ -31,7 +31,7 @@ struct PlacesListViewModelTests {
         let sut = makeSUT(service: service)
 
         // When
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // Then
         #expect(sut.state == .loaded([
@@ -51,7 +51,7 @@ struct PlacesListViewModelTests {
                           locale: Locale(identifier: "nl_NL"))
 
         // When
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // Then
         #expect(sut.state == .loaded([PlacesListItemViewData(name: "Amsterdam",
@@ -59,13 +59,13 @@ struct PlacesListViewModelTests {
     }
 
     @Test
-    func appearedWithEmptyResponseShowsEmpty() async {
+    func loadWithEmptyResponseShowsEmpty() async {
         // Given
         let service = StubLocationsService(results: [.success([])])
         let sut = makeSUT(service: service)
 
         // When
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // Then
         #expect(sut.state == .empty)
@@ -78,7 +78,7 @@ struct PlacesListViewModelTests {
         let sut = makeSUT(service: service)
 
         // When
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // Then
         #expect(sut.state == .error(String(localized: "places.list.error.offline")))
@@ -91,7 +91,7 @@ struct PlacesListViewModelTests {
         let sut = makeSUT(service: service)
 
         // When
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // Then
         #expect(sut.state == .error(String(localized: "places.list.error.generic")))
@@ -104,7 +104,7 @@ struct PlacesListViewModelTests {
         let sut = makeSUT(service: service)
 
         // When
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // Then
         #expect(sut.state == .loading)
@@ -115,7 +115,7 @@ struct PlacesListViewModelTests {
         // Given
         let service = StubLocationsService(results: [.failure(.serverError), .success([amsterdam])])
         let sut = makeSUT(service: service)
-        await sut.handle(event: .appeared)
+        await sut.handle(event: .viewLoaded)
 
         // When
         await sut.handle(event: .retryTapped)
@@ -131,7 +131,7 @@ struct PlacesListViewModelTests {
         // Given
         let service = SuspendingLocationsService()
         let sut = makeSUT(service: service)
-        let initialLoad = Task { await sut.handle(event: .appeared) }
+        let initialLoad = Task { await sut.handle(event: .viewLoaded) }
         await service.waitUntilFetchStarts()
         service.complete(with: .failure(.offline))
         await initialLoad.value
@@ -153,7 +153,7 @@ struct PlacesListViewModelTests {
         // Given
         let service = SuspendingLocationsService()
         let sut = makeSUT(service: service)
-        let initialLoad = Task { await sut.handle(event: .appeared) }
+        let initialLoad = Task { await sut.handle(event: .viewLoaded) }
         await service.waitUntilFetchStarts()
 
         // When

@@ -64,6 +64,7 @@ enum DesignSystem {
         static let mediumIcon: CGFloat = 16
         static let largeIcon: CGFloat = 24
         static let xLargeIcon: CGFloat = 48
+        static let cardEstimatedHeight: CGFloat = 44
     }
 
     /// Rounded system fonts that scale with Dynamic Type.

@@ -1,4 +1,4 @@
 enum PlacesListViewEvent {
-    case appeared
+    case viewLoaded
     case retryTapped
 }

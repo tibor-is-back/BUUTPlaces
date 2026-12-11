@@ -14,6 +14,8 @@ Places/
 ├── Core/
 │   └── Networking/
 ├── DesignSystem/
+│   ├── DesignSystem.swift
+│   └── UIContentUnavailableConfiguration+Message.swift
 ├── Resources/
 │   └── Localizable.xcstrings
 └── Features/
@@ -27,6 +29,7 @@ Places/
         │       └── LocationServiceError.swift
         ├── Screens/
         │   └── PlacesList/
+        │       ├── PlacesListCell.swift
         │       ├── PlacesListItemViewData.swift
         │       ├── PlacesListViewController.swift
         │       ├── PlacesListViewModel.swift
@@ -44,7 +47,7 @@ PlacesUITests/
 
 ```swift
 enum PlacesListViewEvent {
-    case appeared
+    case viewLoaded
     case retryTapped
 }
 
@@ -65,7 +68,8 @@ final class PlacesListViewModel {
 }
 ```
 
-- Send `.appeared` from `viewDidLoad()`. Read `viewModel.state` in `updateProperties()` so UIKit tracks changes. Keep rendering separate from starting a fetch.
+- Send `.viewLoaded` from `viewDidLoad()`. Read `viewModel.state` in `updateProperties()` so UIKit tracks changes. Keep rendering separate from starting a fetch.
+- The load `Task` started in `viewDidLoad()` is not stored, because the list is the root screen and never goes away. When navigation is added, keep a reference to the task and cancel it in `deinit`.
 
 ## Dependency Injection and Composition
 
