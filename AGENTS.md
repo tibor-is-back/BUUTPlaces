@@ -29,6 +29,7 @@ Places/
         │       └── LocationServiceError.swift
         ├── Screens/
         │   └── PlacesList/
+        │       ├── Continent.swift
         │       ├── PlacesListCell.swift
         │       ├── PlacesListItemViewData.swift
         │       ├── PlacesListViewController.swift
@@ -98,6 +99,7 @@ final class PlacesListViewModel {
 - Place subsequent parameters or arguments on separate lines, vertically aligned with the first.
 - Keep the closing parenthesis on the same line as the last parameter or argument.
 - Apply this convention to both declarations and call sites.
+- Exception: rows in test fixture tables, such as the city lists in `ContinentTests`, may keep all arguments on one line.
 
 ## Testing
 
