@@ -1,4 +1,4 @@
-Inkáimport Foundation
+import Foundation
 
 enum LocationsJSONFixtures {
     static let namedAndUnnamedLocations = Data("""

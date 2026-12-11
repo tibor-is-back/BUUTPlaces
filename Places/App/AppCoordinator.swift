@@ -11,7 +11,8 @@ final class AppCoordinator {
     }
 
     func start() {
-        let viewModel = PlacesListViewModel(locationsService: dependencies.locationsService)
+        let viewModel = PlacesListViewModel(locationsService: dependencies.locationsService,
+                                            locale: .autoupdatingCurrent)
         let viewController = PlacesListViewController(viewModel: viewModel)
         window.rootViewController = UINavigationController(rootViewController: viewController)
         window.makeKeyAndVisible()

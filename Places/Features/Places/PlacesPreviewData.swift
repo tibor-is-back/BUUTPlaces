@@ -18,7 +18,8 @@ enum PlacesPreviewData {
     ]
 
     static func makePlacesList(behavior: PreviewLocationsService.Behavior) -> UIViewController {
-        let viewModel = PlacesListViewModel(locationsService: PreviewLocationsService(behavior: behavior))
+        let viewModel = PlacesListViewModel(locationsService: PreviewLocationsService(behavior: behavior),
+                                            locale: .autoupdatingCurrent)
         return UINavigationController(rootViewController: PlacesListViewController(viewModel: viewModel))
     }
 }
