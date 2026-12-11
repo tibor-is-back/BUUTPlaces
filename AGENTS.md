@@ -74,6 +74,7 @@ final class LocationsListViewModel {
 
 - Follow the project’s SwiftLint configuration. Prefer small, testable types and make classes `final` by default. Add files and abstractions when the task needs them.
 - Use `UIContentUnavailableConfiguration` for loading, empty, and error states. Offer Retry on failure.
+- Use code based layouting, no storyboards or xibs.
 - Use the app’s design system for colours, typography, spacing, and sizes. Define these in `DesignSystem/`, using UIKit semantic colours and Dynamic Type text styles.
 - Use Apple frameworks throughout.
 - Localise UI text with keys following `<feature>.<screen>.<element>`. Give interactive and test-relevant elements accessibility identifiers following `<screen>.<element>`. Support Dynamic Type and meaningful VoiceOver labels.

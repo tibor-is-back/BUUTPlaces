@@ -1,10 +1,3 @@
-//
-//  ViewController.swift
-//  Places
-//
-//  Created by Kántor Tibor on 11/12/2026.
-//
-
 import UIKit
 
 class ViewController: UIViewController {
