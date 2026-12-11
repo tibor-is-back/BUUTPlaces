@@ -1,0 +1,99 @@
+# Places
+
+Places is a standalone UIKit app for iOS 26+ with its own Xcode project. On launch, it fetches the assignment JSON and displays each location’s name and coordinates in a read-only list. [Assignment JSON](https://raw.githubusercontent.com/abnamrocoesd/assignment-ios/main/locations.json)
+
+## Folder structure
+
+```text
+Locations/
+├── App/
+│   ├── AppDelegate.swift
+│   ├── SceneDelegate.swift
+│   └── AppCoordinator.swift
+├── Core/
+│   └── Networking/
+├── DesignSystem/
+└── Features/
+    └── Locations/
+        ├── Data/
+        │   ├── DTO/
+        │   │   ├── LocationDTO.swift
+        │   │   └── LocationResponse.swift
+        │   └── Service/
+        │       ├── LocationEndpoint.swift
+        │       └── LocationService.swift
+        ├── Screens/
+        │   └── LocationsList/
+        │       ├── LocationListItemViewData.swift
+        │       ├── LocationsListViewController.swift
+        │       ├── LocationsListViewModel.swift
+        │       ├── LocationsListViewEvent.swift
+        │       └── LocationsListViewState.swift
+        └── LocationsPreviewData.swift
+PlacesTests/
+PlacesUITests/
+```
+
+## Architecture
+
+- Use MVVM+C. View controllers render state and forward events. View models own screen state and call injected services. Coordinators create screens and handle navigation.
+- Represent user interactions and lifecycle events with a screen-specific enum. Expose one read-only `state` and one `handle(event:)` method. Keep dependencies and helpers private.
+
+```swift
+enum LocationsListViewEvent {
+    case appeared
+    case retryTapped
+}
+
+enum LocationsListViewState {
+    case loading
+    case loaded([LocationListItemViewData])
+    case empty
+    case error
+}
+
+@Observable
+final class LocationsListViewModel {
+    private(set) var state: LocationsListViewState = .loading
+
+    func handle(event: LocationsListViewEvent) async {
+        // Handle the initial load or retry.
+    }
+}
+```
+
+- Send `.appeared` from `viewDidLoad()`. Read `viewModel.state` in `updateProperties()` so UIKit tracks changes. Keep rendering separate from starting a fetch.
+
+## Dependency Injection and Composition
+
+- Use constructor-based dependency injection. Avoid singletons.
+- `SceneDelegate` creates the window and starts one concrete `AppCoordinator`.
+- `AppCoordinator.start()` constructs the service, view model, and view controller, then installs the root view controller. This is the composition point for the app.
+
+## General coding rules
+
+- Follow the project’s SwiftLint configuration. Prefer small, testable types and make classes `final` by default. Add files and abstractions when the task needs them.
+- Use `UIContentUnavailableConfiguration` for loading, empty, and error states. Offer Retry on failure.
+- Use the app’s design system for colours, typography, spacing, and sizes. Define these in `DesignSystem/`, using UIKit semantic colours and Dynamic Type text styles.
+- Use Apple frameworks throughout.
+- Localise UI text with keys following `<feature>.<screen>.<element>`. Give interactive and test-relevant elements accessibility identifiers following `<screen>.<element>`. Support Dynamic Type and meaningful VoiceOver labels.
+- Map low-level errors to screen states at the appropriate boundary. Use `try?` only when failure can be ignored intentionally. Force unwraps and casts require a clear guarantee.
+- Do not add abstractions for hypothetical future requirements
+- Create UIKit `#Preview`s for the screen states using local fixtures in `LocationsPreviewData`.
+- Use Swift 6.2, async/await, and the app target’s default MainActor isolation. An `async` call can suspend on the caller’s actor. Use `@concurrent` when work should explicitly run off that actor. Use `nonisolated` to express isolation semantics. Prefer compiler-checked `Sendable` conformances.
+
+## Code formatting
+
+- Keep the first parameter or argument on the same line as the opening parenthesis.
+- Place subsequent parameters or arguments on separate lines, vertically aligned with the first.
+- Keep the closing parenthesis on the same line as the last parameter or argument.
+- Apply this convention to both declarations and call sites.
+
+## Testing
+
+- Use Swift Testing for unit tests and XCUITest for UI tests.
+- Every test case's structure should follow the Gherkin syntax (Given-When-Then)
+- Use concise, behaviour-oriented camelCase names such as `retryAfterFailureShowsLocations`.
+- Test decoding, row mapping, and state transitions. Cover a successful load, an empty response, and a failed request followed by a successful retry.
+- Use local fixtures and deterministic test doubles. Wait for observable outcomes in async and UI tests. Tests should run independently of network access, timing, and execution order.
+- Add a regression test for bug fixes when practical.
