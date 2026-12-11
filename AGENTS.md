@@ -9,10 +9,13 @@ Places/
 ├── App/
 │   ├── AppDelegate.swift
 │   ├── SceneDelegate.swift
-│   └── AppCoordinator.swift
+│   ├── AppCoordinator.swift
+│   └── AppDependencies.swift
 ├── Core/
 │   └── Networking/
 ├── DesignSystem/
+├── Resources/
+│   └── Localizable.xcstrings
 └── Features/
     └── Places/
         ├── Data/
@@ -68,7 +71,8 @@ final class PlacesListViewModel {
 
 - Use constructor-based dependency injection. Avoid singletons.
 - `SceneDelegate` creates the window and starts one concrete `AppCoordinator`.
-- `AppCoordinator.start()` constructs the service, view model, and view controller, then installs the root view controller. This is the composition point for the app.
+- `AppDependencies` builds the long-lived dependencies (URLSession, network client, services) and owns their configuration, such as the locations URL.
+- `AppCoordinator.start()` takes services from `AppDependencies`, constructs the view model and view controller, then installs the root view controller. Together they are the composition point for the app.
 
 ## General coding rules
 
