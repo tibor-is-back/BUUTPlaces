@@ -5,7 +5,7 @@ Places is a standalone UIKit app for iOS 26+ with its own Xcode project. On laun
 ## Folder structure
 
 ```text
-Locations/
+Places/
 ├── App/
 │   ├── AppDelegate.swift
 │   ├── SceneDelegate.swift
@@ -14,22 +14,22 @@ Locations/
 │   └── Networking/
 ├── DesignSystem/
 └── Features/
-    └── Locations/
+    └── Places/
         ├── Data/
         │   ├── DTO/
         │   │   ├── LocationDTO.swift
         │   │   └── LocationResponse.swift
         │   └── Service/
-        │       ├── LocationEndpoint.swift
-        │       └── LocationService.swift
+        │       ├── LocationService.swift
+        │       └── LocationServiceError.swift
         ├── Screens/
-        │   └── LocationsList/
-        │       ├── LocationListItemViewData.swift
-        │       ├── LocationsListViewController.swift
-        │       ├── LocationsListViewModel.swift
-        │       ├── LocationsListViewEvent.swift
-        │       └── LocationsListViewState.swift
-        └── LocationsPreviewData.swift
+        │   └── PlacesList/
+        │       ├── PlacesListItemViewData.swift
+        │       ├── PlacesListViewController.swift
+        │       ├── PlacesListViewModel.swift
+        │       ├── PlacesListViewEvent.swift
+        │       └── PlacesListViewState.swift
+        └── PlacesPreviewData.swift
 PlacesTests/
 PlacesUITests/
 ```
@@ -40,23 +40,23 @@ PlacesUITests/
 - Represent user interactions and lifecycle events with a screen-specific enum. Expose one read-only `state` and one `handle(event:)` method. Keep dependencies and helpers private.
 
 ```swift
-enum LocationsListViewEvent {
+enum PlacesListViewEvent {
     case appeared
     case retryTapped
 }
 
-enum LocationsListViewState {
+enum PlacesListViewState {
     case loading
-    case loaded([LocationListItemViewData])
+    case loaded([PlacesListItemViewData])
     case empty
-    case error
+    case error(String)
 }
 
 @Observable
-final class LocationsListViewModel {
-    private(set) var state: LocationsListViewState = .loading
+final class PlacesListViewModel {
+    private(set) var state: PlacesListViewState = .loading
 
-    func handle(event: LocationsListViewEvent) async {
+    func handle(event: PlacesListViewEvent) async {
         // Handle the initial load or retry.
     }
 }
@@ -79,8 +79,9 @@ final class LocationsListViewModel {
 - Use Apple frameworks throughout.
 - Localise UI text with keys following `<feature>.<screen>.<element>`. Give interactive and test-relevant elements accessibility identifiers following `<screen>.<element>`. Support Dynamic Type and meaningful VoiceOver labels.
 - Map low-level errors to screen states at the appropriate boundary. Use `try?` only when failure can be ignored intentionally. Force unwraps and casts require a clear guarantee.
+- In the UI use layer use localized strings.
 - Do not add abstractions for hypothetical future requirements
-- Create UIKit `#Preview`s for the screen states using local fixtures in `LocationsPreviewData`.
+- Create UIKit `#Preview`s for the screen states using local fixtures in `PlacesPreviewData`.
 - Use Swift 6.2, async/await, and the app target’s default MainActor isolation. An `async` call can suspend on the caller’s actor. Use `@concurrent` when work should explicitly run off that actor. Use `nonisolated` to express isolation semantics. Prefer compiler-checked `Sendable` conformances.
 
 ## Code formatting
