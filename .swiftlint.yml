@@ -1,0 +1,14 @@
+opt_in_rules:
+  - multiline_parameters
+  - multiline_arguments
+  - vertical_parameter_alignment_on_call
+
+multiline_parameters:
+  allows_single_line: false
+
+line_length:
+  warning: 140
+  error: 200
+
+disabled_rules:
+  - nesting

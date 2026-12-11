@@ -45,6 +45,23 @@
       "product": "Products/Places.app",
       "product-type": "application",
       "build-phases": [
+        {
+          "kind": "script",
+          "name": "Swiftlint",
+          "log-environment-variables": true,
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": [
+            "export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"",
+            "",
+            "if command -v swiftlint >/dev/null 2>&1; then",
+            "    swiftlint lint --config \"${SRCROOT}/.swiftlint.yml\"",
+            "else",
+            "    echo \"warning: SwiftLint is not installed. Run 'brew install swiftlint'.\"",
+            "fi",
+            "",
+          ],
+        },
         "compile-sources",
         "frameworks",
         "resources",
