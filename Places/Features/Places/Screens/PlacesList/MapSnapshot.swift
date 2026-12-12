@@ -1,7 +1,6 @@
 import MapKit
 import UIKit
 
-/// Renders the small satellite map shown at the top of a place card.
 enum MapSnapshot {
     // Wide enough for a full-width card; narrower cards crop the sides and keep the centre.
     private static let size = CGSize(width: 400,

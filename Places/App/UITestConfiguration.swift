@@ -1,7 +1,6 @@
 #if DEBUG
 import Foundation
 
-/// Lets UI tests run the app against a mocked locations service instead of the network.
 /// A UI test passes the `-ui-testing` launch argument and picks a scenario in the `UITEST_SCENARIO` environment variable.
 enum UITestConfiguration {
     static let launchArgument = "-ui-testing"
@@ -17,7 +16,6 @@ enum UITestConfiguration {
         case loading
     }
 
-    /// Returns the mocked service, or `nil` when the app wasn't launched by a UI test.
     static func makeLocationsService(processInfo: ProcessInfo = .processInfo) -> LocationsService? {
         guard processInfo.arguments.contains(launchArgument) else { return nil }
 

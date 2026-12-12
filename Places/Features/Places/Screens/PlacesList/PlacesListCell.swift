@@ -111,7 +111,6 @@ final class PlacesListCell: UICollectionViewCell {
             mapPlaceholderView.centerYAnchor.constraint(equalTo: mapImageView.centerYAnchor)
         ])
 
-        // A purple dot with a white ring marks the place in the middle of the map.
         // Both colours are the same in light and dark mode, so the layer colour never needs updating.
         pinView.backgroundColor = DesignSystem.Colors.mapPin
         pinView.layer.cornerRadius = DesignSystem.Size.mapPin / 2

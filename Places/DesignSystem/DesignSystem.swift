@@ -80,7 +80,6 @@ enum DesignSystem {
         static let fade: TimeInterval = 0.25
     }
 
-    /// Rounded system fonts that scale with Dynamic Type.
     /// Labels using them must set `adjustsFontForContentSizeCategory = true`.
     enum Fonts {
         static let largeTitle = font(.largeTitle,
@@ -91,7 +90,6 @@ enum DesignSystem {
                                    weight: .semibold)
         static let body = font(.body)
         static let subheadline = font(.subheadline)
-        /// For numbers that should line up, such as coordinates.
         static let subheadlineMonospacedDigits = font(.subheadline,
                                                       monospacedDigits: true)
         static let footnote = font(.footnote)

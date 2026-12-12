@@ -1,6 +1,5 @@
 import UIKit
 
-/// Empty and error screens styled with the design system.
 extension UIContentUnavailableConfiguration {
     static func message(_ text: String,
                         systemImageName: String,

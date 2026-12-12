@@ -1,6 +1,5 @@
 import Foundation
 
-/// Builds the app's long-lived dependencies and owns their configuration, such as the locations URL.
 final class AppDependencies {
     let locationsService: LocationsService
 

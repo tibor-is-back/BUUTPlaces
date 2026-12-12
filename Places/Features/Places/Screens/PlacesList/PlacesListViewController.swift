@@ -79,7 +79,6 @@ final class PlacesListViewController: UIViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
 
-        // Titles use the design system's rounded fonts and colours.
         let appearance = UINavigationBarAppearance()
         appearance.configureWithDefaultBackground()
         appearance.largeTitleTextAttributes = [.font: DesignSystem.Fonts.largeTitle,
@@ -108,7 +107,7 @@ final class PlacesListViewController: UIViewController {
 
     private func makeLayout() -> UICollectionViewLayout {
         UICollectionViewCompositionalLayout { _, environment in
-            // Two columns, or one at accessibility text sizes so long names stay readable.
+            // One column at accessibility text sizes, so long names stay readable.
             let columnCount = environment.traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? 1 : 2
             let halfSpacing = DesignSystem.Spacing.medium / 2
 

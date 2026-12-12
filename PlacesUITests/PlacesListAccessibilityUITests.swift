@@ -1,7 +1,5 @@
 import XCTest
 
-// Runs Xcode's accessibility audit, which checks contrast, Dynamic Type, hit regions,
-// element descriptions and more, on every state of the places list in both appearances.
 final class PlacesListAccessibilityUITests: XCTestCase {
     private let timeout: TimeInterval = 5
 
@@ -81,7 +79,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         try performAudit(in: app)
     }
 
-    /// Every issue the audit finds fails the test; the issue's description is logged to help fix it.
     @MainActor
     private func performAudit(in app: XCUIApplication) throws {
         try app.performAccessibilityAudit { issue in
