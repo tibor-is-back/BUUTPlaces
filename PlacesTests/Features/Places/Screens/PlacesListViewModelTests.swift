@@ -7,6 +7,11 @@ struct PlacesListViewModelTests {
     private let amsterdam = LocationDTO(name: "Amsterdam",
                                         lat: 52.3547498,
                                         long: 4.8339215)
+    private let amsterdamItem = PlacesListItemViewData(name: "Amsterdam",
+                                                       coordinates: "52.35° N · 4.83° E",
+                                                       coordinatesAccessibilityValue: Self.amsterdamSpokenCoordinates,
+                                                       continent: .europe)
+    private static let amsterdamSpokenCoordinates = "Latitude 52.35 degrees north, longitude 4.83 degrees east"
 
     @Test
     func newViewModelStartsLoading() {
@@ -35,11 +40,10 @@ struct PlacesListViewModelTests {
 
         // Then
         #expect(sut.state == .loaded([
-            PlacesListItemViewData(name: "Amsterdam",
-                                   coordinates: "52.3547, 4.8339",
-                                   continent: .europe),
+            amsterdamItem,
             PlacesListItemViewData(name: String(localized: "places.list.item.unknownName"),
-                                   coordinates: "19.0824, 72.8111",
+                                   coordinates: "19.08° N · 72.81° E",
+                                   coordinatesAccessibilityValue: "Latitude 19.08 degrees north, longitude 72.81 degrees east",
                                    continent: .asia)
         ]))
         #expect(service.fetchCount == 1)
@@ -56,8 +60,10 @@ struct PlacesListViewModelTests {
         await sut.handle(event: .viewLoaded)
 
         // Then
+        let spokenCoordinates = "Latitude 52,35 degrees north, longitude 4,83 degrees east"
         #expect(sut.state == .loaded([PlacesListItemViewData(name: "Amsterdam",
-                                                             coordinates: "52,3547, 4,8339",
+                                                             coordinates: "52,35° N · 4,83° E",
+                                                             coordinatesAccessibilityValue: spokenCoordinates,
                                                              continent: .europe)]))
     }
 
@@ -124,9 +130,7 @@ struct PlacesListViewModelTests {
         await sut.handle(event: .retryTapped)
 
         // Then
-        #expect(sut.state == .loaded([PlacesListItemViewData(name: "Amsterdam",
-                                                             coordinates: "52.3547, 4.8339",
-                                                             continent: .europe)]))
+        #expect(sut.state == .loaded([amsterdamItem]))
         #expect(service.fetchCount == 2)
     }
 
@@ -148,9 +152,7 @@ struct PlacesListViewModelTests {
         #expect(sut.state == .loading)
         service.complete(with: .success([amsterdam]))
         await retry.value
-        #expect(sut.state == .loaded([PlacesListItemViewData(name: "Amsterdam",
-                                                             coordinates: "52.3547, 4.8339",
-                                                             continent: .europe)]))
+        #expect(sut.state == .loaded([amsterdamItem]))
     }
 
     @Test

@@ -32,6 +32,7 @@ Places/
         │   └── PlacesList/
         │       ├── Continent.swift
         │       ├── Continent+Appearance.swift
+        │       ├── CoordinatesFormatter.swift
         │       ├── PlacesListCell.swift
         │       ├── PlacesListItemViewData.swift
         │       ├── PlacesListViewController.swift

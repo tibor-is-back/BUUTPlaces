@@ -49,14 +49,122 @@
         }
       }
     },
-    "places.list.item.accessibilityValue": {
-      "comment": "VoiceOver value for a place row. %@ is the formatted latitude and longitude.",
+    "places.list.item.accessibility.east": {
+      "comment": "VoiceOver text for an eastern longitude. %@ is the number of degrees.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coordinates %@"
+            "value": "%@ degrees east"
+          }
+        }
+      }
+    },
+    "places.list.item.accessibility.north": {
+      "comment": "VoiceOver text for a northern latitude. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ degrees north"
+          }
+        }
+      }
+    },
+    "places.list.item.accessibility.south": {
+      "comment": "VoiceOver text for a southern latitude. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ degrees south"
+          }
+        }
+      }
+    },
+    "places.list.item.accessibility.west": {
+      "comment": "VoiceOver text for a western longitude. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ degrees west"
+          }
+        }
+      }
+    },
+    "places.list.item.accessibilityValue": {
+      "comment": "VoiceOver value for a place card. %1$@ is the spoken latitude, %2$@ the spoken longitude.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude %1$@, longitude %2$@"
+          }
+        }
+      }
+    },
+    "places.list.item.coordinates": {
+      "comment": "Coordinates on a place card. %1$@ is the latitude, %2$@ the longitude, e.g. 52.35° N · 4.83° E.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "places.list.item.latitude.north": {
+      "comment": "Northern latitude on a place card. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@° N"
+          }
+        }
+      }
+    },
+    "places.list.item.latitude.south": {
+      "comment": "Southern latitude on a place card. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@° S"
+          }
+        }
+      }
+    },
+    "places.list.item.longitude.east": {
+      "comment": "Eastern longitude on a place card. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@° E"
+          }
+        }
+      }
+    },
+    "places.list.item.longitude.west": {
+      "comment": "Western longitude on a place card. %@ is the number of degrees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@° W"
           }
         }
       }

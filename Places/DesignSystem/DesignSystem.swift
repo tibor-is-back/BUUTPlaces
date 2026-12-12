@@ -92,20 +92,28 @@ enum DesignSystem {
                                    weight: .semibold)
         static let body = font(.body)
         static let subheadline = font(.subheadline)
+        /// For numbers that should line up, such as coordinates.
+        static let subheadlineMonospacedDigits = font(.subheadline,
+                                                      monospacedDigits: true)
         static let footnote = font(.footnote)
         static let caption = font(.caption1)
 
         private static func font(_ style: UIFont.TextStyle,
-                                 weight: UIFont.Weight = .regular) -> UIFont {
+                                 weight: UIFont.Weight = .regular,
+                                 monospacedDigits: Bool = false) -> UIFont {
             let defaultTraits = UITraitCollection(preferredContentSizeCategory: .large)
             let pointSize = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style,
                                                                      compatibleWith: defaultTraits).pointSize
             let systemFont = UIFont.systemFont(ofSize: pointSize,
                                                weight: weight)
-            let roundedFont = systemFont.fontDescriptor.withDesign(.rounded).map { descriptor in
-                UIFont(descriptor: descriptor,
-                       size: pointSize)
-            } ?? systemFont
+            var descriptor = systemFont.fontDescriptor.withDesign(.rounded) ?? systemFont.fontDescriptor
+            if monospacedDigits {
+                let monospacedNumbers: [UIFontDescriptor.FeatureKey: Int] = [.type: kNumberSpacingType,
+                                                                              .selector: kMonospacedNumbersSelector]
+                descriptor = descriptor.addingAttributes([.featureSettings: [monospacedNumbers]])
+            }
+            let roundedFont = UIFont(descriptor: descriptor,
+                                     size: pointSize)
             return UIFontMetrics(forTextStyle: style).scaledFont(for: roundedFont)
         }
     }

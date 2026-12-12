@@ -26,8 +26,7 @@ final class PlacesListCell: UICollectionViewCell {
         nameLabel.text = item.name
         coordinatesLabel.text = item.coordinates
         accessibilityLabel = item.name
-        accessibilityValue = String(format: String(localized: "places.list.item.accessibilityValue"),
-                                    item.coordinates)
+        accessibilityValue = item.coordinatesAccessibilityValue
     }
 
     private func setUpViews() {
@@ -40,7 +39,7 @@ final class PlacesListCell: UICollectionViewCell {
                   font: DesignSystem.Fonts.headline,
                   color: DesignSystem.Colors.primaryText)
         configure(label: coordinatesLabel,
-                  font: DesignSystem.Fonts.subheadline,
+                  font: DesignSystem.Fonts.subheadlineMonospacedDigits,
                   color: DesignSystem.Colors.secondaryText)
 
         stackView.axis = .vertical

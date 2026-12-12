@@ -6,13 +6,13 @@ final class PlacesListViewModel {
     private(set) var state: PlacesListViewState = .loading
 
     private let locationsService: LocationsService
-    private let locale: Locale
+    private let coordinatesFormatter: CoordinatesFormatter
     private var isLoading = false
 
     init(locationsService: LocationsService,
          locale: Locale) {
         self.locationsService = locationsService
-        self.locale = locale
+        coordinatesFormatter = CoordinatesFormatter(locale: locale)
     }
 
     func handle(event: PlacesListViewEvent) async {
@@ -45,14 +45,11 @@ final class PlacesListViewModel {
 
     private func makeItem(from location: LocationDTO) -> PlacesListItemViewData {
         PlacesListItemViewData(name: location.name ?? String(localized: "places.list.item.unknownName"),
-                               coordinates: "\(format(location.lat)), \(format(location.long))",
+                               coordinates: coordinatesFormatter.displayText(latitude: location.lat,
+                                                                             longitude: location.long),
+                               coordinatesAccessibilityValue: coordinatesFormatter.spokenText(latitude: location.lat,
+                                                                                              longitude: location.long),
                                continent: Continent.from(latitude: location.lat,
                                                          longitude: location.long))
-    }
-
-    private func format(_ coordinate: Double) -> String {
-        coordinate.formatted(.number
-            .precision(.fractionLength(4))
-            .locale(locale))
     }
 }
