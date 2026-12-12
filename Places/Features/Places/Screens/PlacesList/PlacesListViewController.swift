@@ -29,6 +29,7 @@ final class PlacesListViewController: UIViewController {
         super.viewDidLoad()
         title = String(localized: "places.list.title")
         view.backgroundColor = DesignSystem.Colors.background
+        setUpNavigationBar()
         setUpCollectionView()
 
         // This screen is the app's root and never goes away, so the task is not stored.
@@ -69,6 +70,21 @@ final class PlacesListViewController: UIViewController {
                                                                             buttonAction: retryAction)
             contentUnavailableConfiguration = configuration
         }
+    }
+
+    private func setUpNavigationBar() {
+        navigationController?.navigationBar.prefersLargeTitles = true
+        navigationItem.largeTitleDisplayMode = .always
+
+        // Titles use the design system's rounded fonts and colours.
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithDefaultBackground()
+        appearance.largeTitleTextAttributes = [.font: DesignSystem.Fonts.largeTitle,
+                                               .foregroundColor: DesignSystem.Colors.primaryText]
+        appearance.titleTextAttributes = [.font: DesignSystem.Fonts.headline,
+                                          .foregroundColor: DesignSystem.Colors.primaryText]
+        navigationItem.standardAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
     }
 
     private func setUpCollectionView() {

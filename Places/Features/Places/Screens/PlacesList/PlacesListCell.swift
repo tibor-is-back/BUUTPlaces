@@ -2,7 +2,7 @@ import UIKit
 
 final class PlacesListCell: UICollectionViewCell {
     private let mapImageView = UIImageView()
-    private let pinHaloView = UIView()
+    private let mapPlaceholderView = UIImageView(image: UIImage(systemName: "map"))
     private let pinView = UIView()
     private let nameLabel = UILabel()
     private let coordinatesLabel = UILabel()
@@ -31,8 +31,8 @@ final class PlacesListCell: UICollectionViewCell {
             let image = await MapSnapshot.image(latitude: item.latitude,
                                                 longitude: item.longitude)
             // A reused cell may already show another place.
-            guard !Task.isCancelled else { return }
-            self?.mapImageView.image = image
+            guard !Task.isCancelled, let image else { return }
+            self?.showMap(image)
         }
     }
 
@@ -41,6 +41,22 @@ final class PlacesListCell: UICollectionViewCell {
         snapshotTask?.cancel()
         snapshotTask = nil
         mapImageView.image = nil
+        setMapVisible(false)
+    }
+
+    private func showMap(_ image: UIImage) {
+        UIView.transition(with: mapImageView,
+                          duration: DesignSystem.Duration.fade,
+                          options: .transitionCrossDissolve) {
+            self.mapImageView.image = image
+            self.setMapVisible(true)
+        }
+    }
+
+    // Until the map arrives, and if it can't be loaded, the card shows a faint map symbol instead of the pin.
+    private func setMapVisible(_ isVisible: Bool) {
+        mapPlaceholderView.isHidden = isVisible
+        pinView.isHidden = !isVisible
     }
 
     private func setUpViews() {
@@ -80,28 +96,35 @@ final class PlacesListCell: UICollectionViewCell {
     }
 
     private func setUpMap() {
-        // Shown until the map image arrives, and kept if it can't be loaded.
         mapImageView.backgroundColor = DesignSystem.Colors.separator
         mapImageView.contentMode = .scaleAspectFill
         mapImageView.clipsToBounds = true
         mapImageView.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(mapImageView)
 
-        // A solid dot in a faint halo marks the place in the middle of the map.
-        pinHaloView.backgroundColor = DesignSystem.Colors.mapPin.withAlphaComponent(DesignSystem.Opacity.mapPinHalo)
-        pinHaloView.layer.cornerRadius = DesignSystem.Size.mapPinHalo / 2
+        mapPlaceholderView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: DesignSystem.Size.largeIcon)
+        mapPlaceholderView.tintColor = DesignSystem.Colors.secondaryText
+        mapPlaceholderView.translatesAutoresizingMaskIntoConstraints = false
+        mapImageView.addSubview(mapPlaceholderView)
+        NSLayoutConstraint.activate([
+            mapPlaceholderView.centerXAnchor.constraint(equalTo: mapImageView.centerXAnchor),
+            mapPlaceholderView.centerYAnchor.constraint(equalTo: mapImageView.centerYAnchor)
+        ])
+
+        // A purple dot with a white ring marks the place in the middle of the map.
+        // Both colours are the same in light and dark mode, so the layer colour never needs updating.
         pinView.backgroundColor = DesignSystem.Colors.mapPin
         pinView.layer.cornerRadius = DesignSystem.Size.mapPin / 2
-        for (view, diameter) in [(pinHaloView, DesignSystem.Size.mapPinHalo), (pinView, DesignSystem.Size.mapPin)] {
-            view.translatesAutoresizingMaskIntoConstraints = false
-            mapImageView.addSubview(view)
-            NSLayoutConstraint.activate([
-                view.centerXAnchor.constraint(equalTo: mapImageView.centerXAnchor),
-                view.centerYAnchor.constraint(equalTo: mapImageView.centerYAnchor),
-                view.widthAnchor.constraint(equalToConstant: diameter),
-                view.heightAnchor.constraint(equalToConstant: diameter)
-            ])
-        }
+        pinView.layer.borderColor = DesignSystem.Colors.mapPinRing.cgColor
+        pinView.layer.borderWidth = DesignSystem.Size.mapPinRing
+        pinView.translatesAutoresizingMaskIntoConstraints = false
+        mapImageView.addSubview(pinView)
+        NSLayoutConstraint.activate([
+            pinView.centerXAnchor.constraint(equalTo: mapImageView.centerXAnchor),
+            pinView.centerYAnchor.constraint(equalTo: mapImageView.centerYAnchor),
+            pinView.widthAnchor.constraint(equalToConstant: DesignSystem.Size.mapPin),
+            pinView.heightAnchor.constraint(equalToConstant: DesignSystem.Size.mapPin)
+        ])
 
         NSLayoutConstraint.activate([
             mapImageView.topAnchor.constraint(equalTo: contentView.topAnchor),
@@ -109,6 +132,7 @@ final class PlacesListCell: UICollectionViewCell {
             mapImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             mapImageView.heightAnchor.constraint(equalToConstant: DesignSystem.Size.cardMapHeight)
         ])
+        setMapVisible(false)
     }
 
     private func configure(label: UILabel,

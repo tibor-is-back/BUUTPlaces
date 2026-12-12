@@ -5,16 +5,18 @@ enum DesignSystem {
     /// Brand palette from the BUUT web design system (`--buut-ds-primitive-color-*`).
     /// The website is dark-only; light variants reuse the same primitives with readable contrast.
     enum Colors {
-        static let background = dynamic(light: Palette.neutral50,
+        // A step darker than the lightest neutral, so white cards stand out without a border.
+        static let background = dynamic(light: Palette.neutral100,
                                         dark: Palette.darkPurple)
         static let secondaryBackground = dynamic(light: Palette.white,
-                                                 dark: Palette.neutral950)
+                                                 dark: Palette.neutral900)
         static let primaryText = dynamic(light: Palette.darkPurple,
                                          dark: Palette.white)
         static let secondaryText = dynamic(light: Palette.neutral700,
                                            dark: Palette.neutral400)
+        // One step lighter than the card in dark mode, so it stays visible on it.
         static let separator = dynamic(light: Palette.neutral200,
-                                       dark: Palette.neutral900)
+                                       dark: Palette.neutral800)
         // Green is unreadable on light backgrounds, so light mode uses the brand purple.
         static let accent = dynamic(light: Palette.purple,
                                     dark: Palette.green)
@@ -22,8 +24,9 @@ enum DesignSystem {
                                       dark: Palette.darkPurple)
         static let error = UIColor(hex: Palette.red)
 
-        // The map pin stays BUUT green in both modes; it stands out on the grey satellite map either way.
-        static let mapPin = UIColor(hex: Palette.green)
+        // The map pin is BUUT purple with a white ring in both modes, so it stands out on green land and blue water.
+        static let mapPin = UIColor(hex: Palette.purple)
+        static let mapPinRing = UIColor(hex: Palette.white)
 
         private enum Palette {
             static let darkPurple: UInt32 = 0x1F1F35
@@ -31,12 +34,12 @@ enum DesignSystem {
             static let green: UInt32 = 0x00FF6F
             static let purple: UInt32 = 0x6D3CFF
             static let red: UInt32 = 0xFF3B73
-            static let neutral50: UInt32 = 0xF4F4F5
+            static let neutral100: UInt32 = 0xE9E9EB
             static let neutral200: UInt32 = 0xD2D2D7
             static let neutral400: UInt32 = 0xA5A5AE
             static let neutral700: UInt32 = 0x626272
+            static let neutral800: UInt32 = 0x484861
             static let neutral900: UInt32 = 0x32324C
-            static let neutral950: UInt32 = 0x272742
         }
 
         private static func dynamic(light: UInt32,
@@ -68,13 +71,13 @@ enum DesignSystem {
         static let largeIcon: CGFloat = 24
         static let xLargeIcon: CGFloat = 48
         static let cardMapHeight: CGFloat = 96
-        static let mapPin: CGFloat = 12
-        static let mapPinHalo: CGFloat = 28
+        static let mapPin: CGFloat = 16
+        static let mapPinRing: CGFloat = 2
         static let cardEstimatedHeight: CGFloat = 44
     }
 
-    enum Opacity {
-        static let mapPinHalo: CGFloat = 0.3
+    enum Duration {
+        static let fade: TimeInterval = 0.25
     }
 
     /// Rounded system fonts that scale with Dynamic Type.
