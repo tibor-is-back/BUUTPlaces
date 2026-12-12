@@ -10,7 +10,8 @@ Places/
 │   ├── AppDelegate.swift
 │   ├── SceneDelegate.swift
 │   ├── AppCoordinator.swift
-│   └── AppDependencies.swift
+│   ├── AppDependencies.swift
+│   └── UITestConfiguration.swift
 ├── Core/
 │   └── Networking/
 ├── DesignSystem/
@@ -26,7 +27,8 @@ Places/
         │   │   └── LocationResponse.swift
         │   └── Service/
         │       ├── LocationService.swift
-        │       └── LocationServiceError.swift
+        │       ├── LocationServiceError.swift
+        │       └── MockLocationsService.swift
         ├── Screens/
         │   └── PlacesList/
         │       ├── CoordinatesFormatter.swift
@@ -110,3 +112,5 @@ final class PlacesListViewModel {
 - Test decoding, row mapping, and state transitions. Cover a successful load, an empty response, and a failed request followed by a successful retry.
 - Use local fixtures and deterministic test doubles. Wait for observable outcomes in async and UI tests. Tests should run independently of network access, timing, and execution order.
 - Add a regression test for bug fixes when practical.
+- XCTest requires the `test` prefix, so UI test names read like `testRetryAfterFailureShowsPlaces`.
+- UI tests never hit the network. They launch the app with `-ui-testing` and a `UITEST_SCENARIO` environment variable, and in Debug builds `AppDependencies` then uses `MockLocationsService` through `UITestConfiguration`. UI tests also force US English so texts and number formats are predictable.

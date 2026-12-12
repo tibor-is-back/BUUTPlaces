@@ -1,6 +1,7 @@
 #if DEBUG
 import UIKit
 
+/// Sample data for previews; UI tests use the same locations.
 enum PlacesPreviewData {
     static let locations = [
         LocationDTO(name: "Amsterdam",
@@ -17,34 +18,10 @@ enum PlacesPreviewData {
                     long: -3.7495758)
     ]
 
-    static func makePlacesList(behavior: PreviewLocationsService.Behavior) -> UIViewController {
-        let viewModel = PlacesListViewModel(locationsService: PreviewLocationsService(behavior: behavior),
+    static func makePlacesList(behavior: MockLocationsService.Behavior) -> UIViewController {
+        let viewModel = PlacesListViewModel(locationsService: MockLocationsService(behavior: behavior),
                                             locale: .autoupdatingCurrent)
         return UINavigationController(rootViewController: PlacesListViewController(viewModel: viewModel))
-    }
-}
-
-nonisolated struct PreviewLocationsService: LocationsService {
-    enum Behavior {
-        case success([LocationDTO])
-        case failure(LocationsServiceError)
-        case loading
-    }
-
-    let behavior: Behavior
-
-    @concurrent
-    func fetchLocations() async throws(LocationsServiceError) -> [LocationDTO] {
-        switch behavior {
-        case .success(let locations):
-            return locations
-        case .failure(let error):
-            throw error
-        case .loading:
-            // Waits long enough to keep the preview on the loading state; cancellation ends it early.
-            try? await Task.sleep(for: .seconds(3600))
-            throw .cancelled
-        }
     }
 }
 #endif
