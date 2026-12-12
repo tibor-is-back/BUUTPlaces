@@ -46,7 +46,10 @@ final class PlacesListViewController: UIViewController {
         switch viewModel.state {
         case .loading:
             show(items: [])
-            contentUnavailableConfiguration = UIContentUnavailableConfiguration.loading()
+            // UIKit's own loading text is "Loading..." with three periods, which the accessibility audit flags.
+            var configuration = UIContentUnavailableConfiguration.loading()
+            configuration.text = String(localized: "places.list.loading")
+            contentUnavailableConfiguration = configuration
         case .loaded(let items):
             show(items: items)
             contentUnavailableConfiguration = nil

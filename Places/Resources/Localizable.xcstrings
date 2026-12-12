@@ -181,6 +181,18 @@
         }
       }
     },
+    "places.list.loading": {
+      "comment": "Shown while the places are loading. Uses the single ellipsis character, so VoiceOver reads it naturally.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
     "places.list.title": {
       "comment": "Navigation title of the places list screen.",
       "extractionState": "manual",
