@@ -22,14 +22,8 @@ enum DesignSystem {
                                       dark: Palette.darkPurple)
         static let error = UIColor(hex: Palette.red)
 
-        // Continent icon tints. System colours adapt to light, dark and Increase Contrast,
-        // which the neon brand colours cannot do on light backgrounds.
-        static let continentEurope = UIColor.systemBlue
-        static let continentAsia = UIColor.systemRed
-        static let continentAfrica = UIColor.systemOrange
-        static let continentNorthAmerica = UIColor.systemPurple
-        static let continentSouthAmerica = UIColor.systemTeal
-        static let continentOther = UIColor.systemGray
+        // The map pin stays BUUT green in both modes; it stands out on the grey satellite map either way.
+        static let mapPin = UIColor(hex: Palette.green)
 
         private enum Palette {
             static let darkPurple: UInt32 = 0x1F1F35
@@ -73,12 +67,14 @@ enum DesignSystem {
         static let mediumIcon: CGFloat = 16
         static let largeIcon: CGFloat = 24
         static let xLargeIcon: CGFloat = 48
-        static let iconContainer: CGFloat = 40
+        static let cardMapHeight: CGFloat = 96
+        static let mapPin: CGFloat = 12
+        static let mapPinHalo: CGFloat = 28
         static let cardEstimatedHeight: CGFloat = 44
     }
 
     enum Opacity {
-        static let iconBackground: CGFloat = 0.15
+        static let mapPinHalo: CGFloat = 0.3
     }
 
     /// Rounded system fonts that scale with Dynamic Type.

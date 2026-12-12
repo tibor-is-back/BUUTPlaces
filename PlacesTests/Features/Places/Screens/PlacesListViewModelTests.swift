@@ -10,7 +10,8 @@ struct PlacesListViewModelTests {
     private let amsterdamItem = PlacesListItemViewData(name: "Amsterdam",
                                                        coordinates: "52.35° N · 4.83° E",
                                                        coordinatesAccessibilityValue: Self.amsterdamSpokenCoordinates,
-                                                       continent: .europe)
+                                                       latitude: 52.3547498,
+                                                       longitude: 4.8339215)
     private static let amsterdamSpokenCoordinates = "Latitude 52.35 degrees north, longitude 4.83 degrees east"
 
     @Test
@@ -44,7 +45,8 @@ struct PlacesListViewModelTests {
             PlacesListItemViewData(name: String(localized: "places.list.item.unknownName"),
                                    coordinates: "19.08° N · 72.81° E",
                                    coordinatesAccessibilityValue: "Latitude 19.08 degrees north, longitude 72.81 degrees east",
-                                   continent: .asia)
+                                   latitude: 19.0823998,
+                                   longitude: 72.8111468)
         ]))
         #expect(service.fetchCount == 1)
     }
@@ -64,7 +66,8 @@ struct PlacesListViewModelTests {
         #expect(sut.state == .loaded([PlacesListItemViewData(name: "Amsterdam",
                                                              coordinates: "52,35° N · 4,83° E",
                                                              coordinatesAccessibilityValue: spokenCoordinates,
-                                                             continent: .europe)]))
+                                                             latitude: 52.3547498,
+                                                             longitude: 4.8339215)]))
     }
 
     @Test

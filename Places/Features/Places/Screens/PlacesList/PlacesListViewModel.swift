@@ -49,7 +49,7 @@ final class PlacesListViewModel {
                                                                              longitude: location.long),
                                coordinatesAccessibilityValue: coordinatesFormatter.spokenText(latitude: location.lat,
                                                                                               longitude: location.long),
-                               continent: Continent.from(latitude: location.lat,
-                                                         longitude: location.long))
+                               latitude: location.lat,
+                               longitude: location.long)
     }
 }

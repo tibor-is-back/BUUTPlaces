@@ -1,11 +1,14 @@
 import UIKit
 
 final class PlacesListCell: UICollectionViewCell {
-    private let iconContainer = UIView()
-    private let iconView = UIImageView()
+    private let mapImageView = UIImageView()
+    private let pinHaloView = UIView()
+    private let pinView = UIView()
     private let nameLabel = UILabel()
     private let coordinatesLabel = UILabel()
-    private lazy var stackView = UIStackView(arrangedSubviews: [iconContainer, nameLabel, coordinatesLabel])
+    private lazy var textStackView = UIStackView(arrangedSubviews: [nameLabel, coordinatesLabel])
+
+    private var snapshotTask: Task<Void, Never>?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -18,23 +21,35 @@ final class PlacesListCell: UICollectionViewCell {
     }
 
     func configure(with item: PlacesListItemViewData) {
-        let tintColor = item.continent.tintColor
-        iconView.image = item.continent.image
-        iconView.tintColor = tintColor
-        iconContainer.backgroundColor = tintColor.withAlphaComponent(DesignSystem.Opacity.iconBackground)
-
         nameLabel.text = item.name
         coordinatesLabel.text = item.coordinates
         accessibilityLabel = item.name
         accessibilityValue = item.coordinatesAccessibilityValue
+
+        snapshotTask?.cancel()
+        snapshotTask = Task { [weak self] in
+            let image = await MapSnapshot.image(latitude: item.latitude,
+                                                longitude: item.longitude)
+            // A reused cell may already show another place.
+            guard !Task.isCancelled else { return }
+            self?.mapImageView.image = image
+        }
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        snapshotTask?.cancel()
+        snapshotTask = nil
+        mapImageView.image = nil
     }
 
     private func setUpViews() {
         contentView.backgroundColor = DesignSystem.Colors.secondaryBackground
         contentView.layer.cornerRadius = DesignSystem.CornerRadius.large
         contentView.layer.cornerCurve = .continuous
+        contentView.clipsToBounds = true
 
-        setUpIcon()
+        setUpMap()
         configure(label: nameLabel,
                   font: DesignSystem.Fonts.headline,
                   color: DesignSystem.Colors.primaryText)
@@ -42,51 +57,57 @@ final class PlacesListCell: UICollectionViewCell {
                   font: DesignSystem.Fonts.subheadlineMonospacedDigits,
                   color: DesignSystem.Colors.secondaryText)
 
-        stackView.axis = .vertical
-        stackView.alignment = .leading
-        stackView.spacing = DesignSystem.Spacing.xSmall
-        stackView.setCustomSpacing(DesignSystem.Spacing.medium,
-                                   after: iconContainer)
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        contentView.addSubview(stackView)
+        textStackView.axis = .vertical
+        textStackView.alignment = .leading
+        textStackView.spacing = DesignSystem.Spacing.xSmall
+        textStackView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(textStackView)
 
         // The bottom is flexible so cards in the same row can share the tallest card's height.
         NSLayoutConstraint.activate([
-            stackView.topAnchor.constraint(equalTo: contentView.topAnchor,
-                                           constant: DesignSystem.Spacing.large),
-            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor,
-                                               constant: DesignSystem.Spacing.large),
-            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor,
-                                                constant: -DesignSystem.Spacing.large),
-            stackView.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor,
-                                              constant: -DesignSystem.Spacing.large)
+            textStackView.topAnchor.constraint(equalTo: mapImageView.bottomAnchor,
+                                               constant: DesignSystem.Spacing.medium),
+            textStackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor,
+                                                   constant: DesignSystem.Spacing.large),
+            textStackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor,
+                                                    constant: -DesignSystem.Spacing.large),
+            textStackView.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor,
+                                                  constant: -DesignSystem.Spacing.large)
         ])
 
+        // The card's text already says everything VoiceOver needs; the map is decoration.
         isAccessibilityElement = true
     }
 
-    private func setUpIcon() {
-        iconContainer.layer.cornerRadius = DesignSystem.CornerRadius.medium
-        iconContainer.layer.cornerCurve = .continuous
-        iconContainer.translatesAutoresizingMaskIntoConstraints = false
+    private func setUpMap() {
+        // Shown until the map image arrives, and kept if it can't be loaded.
+        mapImageView.backgroundColor = DesignSystem.Colors.separator
+        mapImageView.contentMode = .scaleAspectFill
+        mapImageView.clipsToBounds = true
+        mapImageView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(mapImageView)
 
-        // The card's text already says everything VoiceOver needs; the icon is decoration.
-        iconView.isAccessibilityElement = false
-        iconView.contentMode = .scaleAspectFit
-        iconView.translatesAutoresizingMaskIntoConstraints = false
-        iconContainer.addSubview(iconView)
+        // A solid dot in a faint halo marks the place in the middle of the map.
+        pinHaloView.backgroundColor = DesignSystem.Colors.mapPin.withAlphaComponent(DesignSystem.Opacity.mapPinHalo)
+        pinHaloView.layer.cornerRadius = DesignSystem.Size.mapPinHalo / 2
+        pinView.backgroundColor = DesignSystem.Colors.mapPin
+        pinView.layer.cornerRadius = DesignSystem.Size.mapPin / 2
+        for (view, diameter) in [(pinHaloView, DesignSystem.Size.mapPinHalo), (pinView, DesignSystem.Size.mapPin)] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            mapImageView.addSubview(view)
+            NSLayoutConstraint.activate([
+                view.centerXAnchor.constraint(equalTo: mapImageView.centerXAnchor),
+                view.centerYAnchor.constraint(equalTo: mapImageView.centerYAnchor),
+                view.widthAnchor.constraint(equalToConstant: diameter),
+                view.heightAnchor.constraint(equalToConstant: diameter)
+            ])
+        }
 
         NSLayoutConstraint.activate([
-            iconContainer.widthAnchor.constraint(equalToConstant: DesignSystem.Size.iconContainer),
-            iconContainer.heightAnchor.constraint(equalToConstant: DesignSystem.Size.iconContainer),
-            iconView.topAnchor.constraint(equalTo: iconContainer.topAnchor,
-                                          constant: DesignSystem.Spacing.small),
-            iconView.leadingAnchor.constraint(equalTo: iconContainer.leadingAnchor,
-                                              constant: DesignSystem.Spacing.small),
-            iconView.trailingAnchor.constraint(equalTo: iconContainer.trailingAnchor,
-                                               constant: -DesignSystem.Spacing.small),
-            iconView.bottomAnchor.constraint(equalTo: iconContainer.bottomAnchor,
-                                             constant: -DesignSystem.Spacing.small)
+            mapImageView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            mapImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            mapImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            mapImageView.heightAnchor.constraint(equalToConstant: DesignSystem.Size.cardMapHeight)
         ])
     }
 
