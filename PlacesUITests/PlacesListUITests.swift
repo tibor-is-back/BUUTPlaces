@@ -3,6 +3,7 @@ import XCTest
 // The mocked service returns the app's preview locations: Amsterdam, Mumbai, Copenhagen and an unnamed place.
 // Texts shown through UIContentUnavailableConfiguration can't carry accessibility identifiers,
 // so those elements are found by their English text.
+@MainActor
 final class PlacesListUITests: XCTestCase {
     private let timeout: TimeInterval = 5
 
@@ -10,7 +11,6 @@ final class PlacesListUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor
     func testLoadedResponseShowsPlaces() {
         // Given
         let app = XCUIApplication()
@@ -26,7 +26,6 @@ final class PlacesListUITests: XCTestCase {
         XCTAssertEqual(app.cells["placesList.cell.3"].label, "Unknown place")
     }
 
-    @MainActor
     func testPlaceReadsItsCoordinatesToVoiceOver() {
         // Given
         let app = XCUIApplication()
@@ -41,7 +40,6 @@ final class PlacesListUITests: XCTestCase {
         XCTAssertEqual(firstCell.value as? String, "Latitude 52.35 degrees north, longitude 4.83 degrees east")
     }
 
-    @MainActor
     func testEmptyResponseShowsEmptyState() {
         // Given
         let app = XCUIApplication()
@@ -55,7 +53,6 @@ final class PlacesListUITests: XCTestCase {
         XCTAssertFalse(app.cells["placesList.cell.0"].exists)
     }
 
-    @MainActor
     func testOfflineFailureShowsOfflineMessageWithRetry() {
         // Given
         let app = XCUIApplication()
@@ -70,7 +67,6 @@ final class PlacesListUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Retry"].exists)
     }
 
-    @MainActor
     func testServerFailureShowsGenericMessage() {
         // Given
         let app = XCUIApplication()
@@ -83,7 +79,6 @@ final class PlacesListUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Something went wrong. Please try again."].waitForExistence(timeout: timeout))
     }
 
-    @MainActor
     func testRetryAfterFailureShowsPlaces() {
         // Given
         let app = XCUIApplication()
@@ -99,7 +94,6 @@ final class PlacesListUITests: XCTestCase {
         XCTAssertFalse(retryButton.exists)
     }
 
-    @MainActor
     func testSlowResponseShowsLoadingState() {
         // Given
         let app = XCUIApplication()

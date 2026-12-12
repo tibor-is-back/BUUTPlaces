@@ -1,5 +1,6 @@
 import XCTest
 
+@MainActor
 final class PlacesListAccessibilityUITests: XCTestCase {
     private let timeout: TimeInterval = 5
 
@@ -12,7 +13,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         super.tearDown()
     }
 
-    @MainActor
     func testLoadedListPassesAccessibilityAuditInLightMode() throws {
         // Given
         XCUIDevice.shared.appearance = .light
@@ -26,7 +26,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         try performAudit(in: app)
     }
 
-    @MainActor
     func testLoadedListPassesAccessibilityAuditInDarkMode() throws {
         // Given
         XCUIDevice.shared.appearance = .dark
@@ -40,7 +39,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         try performAudit(in: app)
     }
 
-    @MainActor
     func testEmptyStatePassesAccessibilityAudit() throws {
         // Given
         let app = XCUIApplication()
@@ -53,7 +51,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         try performAudit(in: app)
     }
 
-    @MainActor
     func testErrorStatePassesAccessibilityAudit() throws {
         // Given
         let app = XCUIApplication()
@@ -66,7 +63,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         try performAudit(in: app)
     }
 
-    @MainActor
     func testLoadingStatePassesAccessibilityAudit() throws {
         // Given
         let app = XCUIApplication()
@@ -79,7 +75,6 @@ final class PlacesListAccessibilityUITests: XCTestCase {
         try performAudit(in: app)
     }
 
-    @MainActor
     private func performAudit(in app: XCUIApplication) throws {
         try app.performAccessibilityAudit { issue in
             print("Accessibility issue: \(issue.auditType) – \(issue.compactDescription) – \(String(describing: issue.element))")
