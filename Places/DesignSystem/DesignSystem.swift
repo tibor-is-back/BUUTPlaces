@@ -3,9 +3,7 @@ import UIKit
 enum DesignSystem {
 
     /// Brand palette from the BUUT web design system (`--buut-ds-primitive-color-*`).
-    /// The website is dark-only; light variants reuse the same primitives with readable contrast.
     enum Colors {
-        // A step darker than the lightest neutral, so white cards stand out without a border.
         static let background = dynamic(light: Palette.neutral100,
                                         dark: Palette.darkPurple)
         static let secondaryBackground = dynamic(light: Palette.white,
@@ -14,17 +12,14 @@ enum DesignSystem {
                                          dark: Palette.white)
         static let secondaryText = dynamic(light: Palette.neutral700,
                                            dark: Palette.neutral400)
-        // One step lighter than the card in dark mode, so it stays visible on it.
         static let separator = dynamic(light: Palette.neutral200,
                                        dark: Palette.neutral800)
-        // Green is unreadable on light backgrounds, so light mode uses the brand purple.
         static let accent = dynamic(light: Palette.purple,
                                     dark: Palette.green)
         static let onAccent = dynamic(light: Palette.white,
                                       dark: Palette.darkPurple)
         static let error = UIColor(hex: Palette.red)
 
-        // The map pin is BUUT purple with a white ring in both modes, so it stands out on green land and blue water.
         static let mapPin = UIColor(hex: Palette.purple)
         static let mapPinRing = UIColor(hex: Palette.white)
 
@@ -80,39 +75,15 @@ enum DesignSystem {
         static let fade: TimeInterval = 0.25
     }
 
-    /// Labels using them must set `adjustsFontForContentSizeCategory = true`.
+    /// Dynamic Type system fonts. Labels using them must set `adjustsFontForContentSizeCategory = true`.
     enum Fonts {
-        static let largeTitle = font(.largeTitle,
-                                     weight: .bold)
-        static let title = font(.title2,
-                                weight: .semibold)
-        static let headline = font(.headline,
-                                   weight: .semibold)
-        static let body = font(.body)
-        static let subheadline = font(.subheadline)
-        static let subheadlineMonospacedDigits = font(.subheadline,
-                                                      monospacedDigits: true)
-        static let footnote = font(.footnote)
-        static let caption = font(.caption1)
-
-        private static func font(_ style: UIFont.TextStyle,
-                                 weight: UIFont.Weight = .regular,
-                                 monospacedDigits: Bool = false) -> UIFont {
-            let defaultTraits = UITraitCollection(preferredContentSizeCategory: .large)
-            let pointSize = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style,
-                                                                     compatibleWith: defaultTraits).pointSize
-            let systemFont = UIFont.systemFont(ofSize: pointSize,
-                                               weight: weight)
-            var descriptor = systemFont.fontDescriptor.withDesign(.rounded) ?? systemFont.fontDescriptor
-            if monospacedDigits {
-                let monospacedNumbers: [UIFontDescriptor.FeatureKey: Int] = [.type: kNumberSpacingType,
-                                                                              .selector: kMonospacedNumbersSelector]
-                descriptor = descriptor.addingAttributes([.featureSettings: [monospacedNumbers]])
-            }
-            let roundedFont = UIFont(descriptor: descriptor,
-                                     size: pointSize)
-            return UIFontMetrics(forTextStyle: style).scaledFont(for: roundedFont)
-        }
+        static let largeTitle = UIFont.preferredFont(forTextStyle: .largeTitle)
+        static let title = UIFont.preferredFont(forTextStyle: .title2)
+        static let headline = UIFont.preferredFont(forTextStyle: .headline)
+        static let body = UIFont.preferredFont(forTextStyle: .body)
+        static let subheadline = UIFont.preferredFont(forTextStyle: .subheadline)
+        static let footnote = UIFont.preferredFont(forTextStyle: .footnote)
+        static let caption = UIFont.preferredFont(forTextStyle: .caption1)
     }
 }
 

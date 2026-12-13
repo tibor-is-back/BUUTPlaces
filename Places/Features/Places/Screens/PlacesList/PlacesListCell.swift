@@ -70,7 +70,7 @@ final class PlacesListCell: UICollectionViewCell {
                   font: DesignSystem.Fonts.headline,
                   color: DesignSystem.Colors.primaryText)
         configure(label: coordinatesLabel,
-                  font: DesignSystem.Fonts.subheadlineMonospacedDigits,
+                  font: DesignSystem.Fonts.subheadline,
                   color: DesignSystem.Colors.secondaryText)
 
         textStackView.axis = .vertical

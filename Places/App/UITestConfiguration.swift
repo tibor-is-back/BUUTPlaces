@@ -6,7 +6,6 @@ enum UITestConfiguration {
     static let launchArgument = "-ui-testing"
     static let scenarioEnvironmentKey = "UITEST_SCENARIO"
 
-    // The raw values are repeated in the UI test target, which can't import the app.
     enum Scenario: String {
         case loaded
         case empty

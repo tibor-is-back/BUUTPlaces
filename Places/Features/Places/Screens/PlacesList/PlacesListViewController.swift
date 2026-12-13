@@ -81,8 +81,8 @@ final class PlacesListViewController: UIViewController {
 
         let appearance = UINavigationBarAppearance()
         appearance.configureWithDefaultBackground()
-        appearance.largeTitleTextAttributes = [.font: DesignSystem.Fonts.largeTitle,
-                                               .foregroundColor: DesignSystem.Colors.primaryText]
+        // No font, so UIKit keeps its default bold, Dynamic Type large title.
+        appearance.largeTitleTextAttributes = [.foregroundColor: DesignSystem.Colors.primaryText]
         appearance.titleTextAttributes = [.font: DesignSystem.Fonts.headline,
                                           .foregroundColor: DesignSystem.Colors.primaryText]
         navigationItem.standardAppearance = appearance
