@@ -53,7 +53,6 @@ final class PlacesListCell: UICollectionViewCell {
         }
     }
 
-    // Until the map arrives, and if it can't be loaded, the card shows a faint map symbol instead of the pin.
     private func setMapVisible(_ isVisible: Bool) {
         mapPlaceholderView.isHidden = isVisible
         pinView.isHidden = !isVisible
@@ -79,7 +78,6 @@ final class PlacesListCell: UICollectionViewCell {
         textStackView.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(textStackView)
 
-        // The bottom is flexible so cards in the same row can share the tallest card's height.
         NSLayoutConstraint.activate([
             textStackView.topAnchor.constraint(equalTo: mapImageView.bottomAnchor,
                                                constant: DesignSystem.Spacing.medium),

@@ -2,11 +2,9 @@ import MapKit
 import UIKit
 
 enum MapSnapshot {
-    // Wide enough for a full-width card; narrower cards crop the sides and keep the centre.
     private static let size = CGSize(width: 400,
                                      height: DesignSystem.Size.cardMapHeight)
 
-    /// Returns `nil` when the map can't be rendered, for example offline; the card then keeps its placeholder.
     static func image(latitude: Double,
                       longitude: Double) async -> UIImage? {
         let options = MKMapSnapshotter.Options()
@@ -15,7 +13,6 @@ enum MapSnapshot {
                                             span: MKCoordinateSpan(latitudeDelta: 0.6,
                                                                    longitudeDelta: 0.6))
         options.size = size
-        // Satellite imagery has no labels, city markers or road shields, so the card's pin is the only marker.
         options.preferredConfiguration = MKImageryMapConfiguration(elevationStyle: .flat)
 
         return try? await MKMapSnapshotter(options: options).start().image
