@@ -1,15 +1,13 @@
 import UIKit
 
 final class PlacesListViewController: UIViewController {
-    private typealias CellRegistration = UICollectionView.CellRegistration<PlacesListCell, PlacesListItemViewData>
-
     private let viewModel: PlacesListViewModel
     private var items: [PlacesListItemViewData] = []
 
     private lazy var collectionView = UICollectionView(frame: .zero,
                                                        collectionViewLayout: makeLayout())
 
-    private let cellRegistration = CellRegistration { cell, indexPath, item in
+    private let cellRegistration = UICollectionView.CellRegistration<PlacesListCell, PlacesListItemViewData> { cell, indexPath, item in
         cell.configure(with: item)
         cell.accessibilityIdentifier = "placesList.cell.\(indexPath.item)"
     }
@@ -29,7 +27,7 @@ final class PlacesListViewController: UIViewController {
         super.viewDidLoad()
         title = String(localized: "places.list.title")
         view.backgroundColor = DesignSystem.Colors.background
-        setUpNavigationBar()
+        navigationController?.navigationBar.prefersLargeTitles = true
         setUpCollectionView()
 
         // This screen is the app's root and never goes away, so the task is not stored.
@@ -73,20 +71,6 @@ final class PlacesListViewController: UIViewController {
                                                                             buttonAction: retryAction)
             contentUnavailableConfiguration = configuration
         }
-    }
-
-    private func setUpNavigationBar() {
-        navigationController?.navigationBar.prefersLargeTitles = true
-        navigationItem.largeTitleDisplayMode = .always
-
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithDefaultBackground()
-        // No font, so UIKit keeps its default bold, Dynamic Type large title.
-        appearance.largeTitleTextAttributes = [.foregroundColor: DesignSystem.Colors.primaryText]
-        appearance.titleTextAttributes = [.font: DesignSystem.Fonts.headline,
-                                          .foregroundColor: DesignSystem.Colors.primaryText]
-        navigationItem.standardAppearance = appearance
-        navigationItem.scrollEdgeAppearance = appearance
     }
 
     private func setUpCollectionView() {
